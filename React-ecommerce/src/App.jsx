@@ -4,7 +4,7 @@ import axios from 'axios';
 import { HomePage } from './Pages/Home/HomePage';
 import { CheckoutPage } from './Pages/Checkout/CheckoutPage'
 import { OrdersPage } from './Pages/orders/OrdersPage';
-import { TrackingPage } from './pages/TrackingPage';
+import { TrackingPage } from './Pages/TrackingPage';
 import { NotFoundPage } from './Pages/NotfoundPage';
 import './App.css'
 
