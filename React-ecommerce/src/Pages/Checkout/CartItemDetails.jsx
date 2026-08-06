@@ -1,20 +1,22 @@
 import { formatMoney } from "../../utils/money";
 import { useState } from "react";
 import axios from "axios";
+import { API_URL } from "../../config";
+
 export function CartItemDetails({cartItem , loadCart}) {
     const [isUpdatingQuantity , setIsUpdatingQuantity] = useState(false);
     const [quantity , setQuantity] = useState(cartItem.quantity);
 
 
     const deleteCartItem = async () => {
-        await axios.delete(`/api/cart-items/${cartItem.productId}`);
+        await axios.delete(`${API_URL}/api/cart-items/${cartItem.productId}`);
         await loadCart();
     };
 
     const updateQuantity =async () => {
         //switch between true and false 
         if(isUpdatingQuantity){
-            await axios.put(`/api/cart-items/${cartItem.productId}`, {
+            await axios.put(`${API_URL}/api/cart-items/${cartItem.productId}`, {
         quantity: Number(quantity),
         }); 
         await loadCart();

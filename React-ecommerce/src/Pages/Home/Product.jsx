@@ -2,13 +2,14 @@ import axios from 'axios';
 import { useState } from 'react';
 import { formatMoney } from '../../utils/money';
 import CheckmarkIcon from '../../assets/images/icons/checkmark.png';
+import { API_URL } from "../../config";
 
 export function Product({ product, loadCart }) {
     const [quantity, setQuantity] = useState(1);
     const [showAddedMessage , setShowAddedMessage] = useState(false);
 
     const addToCart = async () => {
-        await axios.post('/api/cart-items', {
+        await axios.post(`${API_URL}/api/cart-items`, {
             productId: product.id,
             //quantity: quantity
             // shorthand property Syn

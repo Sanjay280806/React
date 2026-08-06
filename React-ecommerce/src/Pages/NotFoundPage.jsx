@@ -1,5 +1,5 @@
 import { Header } from '../components/Header';
-import './NotfoundPage.css';
+import './NotFoundPage.css';
 
 export function NotFoundPage({cart}) {
   return (

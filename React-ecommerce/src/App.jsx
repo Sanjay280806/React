@@ -5,14 +5,15 @@ import { HomePage } from './Pages/Home/HomePage';
 import { CheckoutPage } from './Pages/Checkout/CheckoutPage'
 import { OrdersPage } from './Pages/orders/OrdersPage';
 import { TrackingPage } from './Pages/TrackingPage';
-import { NotFoundPage } from './Pages/NotfoundPage';
+import { NotFoundPage } from './Pages/NotFoundPage';
 import './App.css'
+import { API_URL } from './config';
 
 window.axios = axios;
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const loadCart = async () => {
-      const response = await axios.get('/api/cart-items?expand=product')
+      const response = await axios.get(`${API_URL}/api/cart-items?expand=product`)
       setCartItems(response.data);
     };
 

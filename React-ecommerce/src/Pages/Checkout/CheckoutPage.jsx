@@ -4,13 +4,15 @@ import './CheckoutPage.css';
 import { CheckoutHeader } from './CheckoutHeader';
 import { OrderSummary } from './OrderSummary';
 import { PaymentSummary } from './PaymentSummary';
+import { API_URL } from "../../config.js";
+
 export function CheckoutPage({ cart , loadCart }) {
     const [deliveryOptions, setDeliveryOptions] = useState([]);
     const [paymentSummary, setPaymentSummary] = useState(null);
 
     useEffect(() => {
         const getCheckOutData = async () => {
-            const response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
+            const response = await axios.get(`${API_URL}/api/delivery-options?expand=estimatedDeliveryTime`);
             setDeliveryOptions(response.data);
 
             
@@ -22,7 +24,7 @@ export function CheckoutPage({ cart , loadCart }) {
 
     useEffect (() =>{
         const getPaymentSummary = async () =>{
-            const response = await axios.get('/api/payment-summary')
+            const response = await axios.get(`${API_URL}/api/payment-summary`)
             setPaymentSummary(response.data);
         };
         getPaymentSummary();

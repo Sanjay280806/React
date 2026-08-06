@@ -3,6 +3,7 @@ import {Link , useParams} from 'react-router';
 import {useState , useEffect} from 'react';
 import axios from 'axios';
 import dayjs from 'dayjs';
+import { API_URL } from "../config.js";
 import './TrackingPage.css';
 import {Header} from '../components/Header';
 export function TrackingPage({cart}) {
@@ -11,7 +12,7 @@ export function TrackingPage({cart}) {
 
     useEffect(() =>{
         const getTrackingData = async () => {
-            const response = await axios.get(`/api/orders/${orderId}?expand=products`);
+            const response = await axios.get(`${API_URL}/api/orders/${orderId}?expand=products`);
             SetOrder(response.data);
         };
         getTrackingData();
